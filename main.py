@@ -1,19 +1,17 @@
 import os
-from pathlib import Path
 
 LINE = (
-    "Sorry I'm late — "
-    "'He rides free,' the 6:40 driver said, "
-    "after a goat in a school backpack ate my ticket, "
-    "took my window seat, "
-    "and left me paying twice to stand."
+    "I'm late because my keys were in my hand the whole time "
+    "I was looking for them. We toured the entire house together."
 )
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or Path.cwd())
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd()
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
